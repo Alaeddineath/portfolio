@@ -14,6 +14,8 @@ const more = [
   ['Finalist', 'Mathix Applied Math and AI Challenge', 'Apr 2025']
 ];
 const talks = [
+  { when: '2026', title: 'Mentor at HAICK 2026', where: 'HAICK AI hackathon',
+    text: 'Back at HAICK a year after placing 2nd, this time on the other side of the table, mentoring the teams competing.', photo: 'assets/awards/haick-2026-mentor.jpg' },
   { when: 'Dec 2025', title: 'The end-to-end deep learning workflow', where: 'AI DataCamp, School of AI, ESI Algiers',
     text: 'Lecture and hands-on workshop: data preparation, choosing an architecture, training fundamentals, spotting overfitting and picking the right metrics.', photo: null },
   { when: 'Apr 2023', title: 'C++ fundamentals, live', where: 'Bits and Bytes, SCN Ngaous, Batna',
