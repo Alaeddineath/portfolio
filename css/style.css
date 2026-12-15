@@ -99,6 +99,7 @@ img,svg{display:block}
 .skill-col{border-top:2px solid var(--ink);padding-top:20px}
 .skill-col h3{font-size:22px;margin-bottom:14px}
 .skill-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--soft)}
+.langs,.certs{margin-top:32px;color:var(--soft);font-weight:500}
 @media(max-width:800px){.skills{grid-template-columns:minmax(0,1fr)}}
 
 /* Featured case: full green band */
@@ -154,7 +155,7 @@ img,svg{display:block}
 .path{padding:0 0 clamp(90px,12vw,150px)}
 .path h2{margin-bottom:40px}
 .timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.timeline li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
 .when{font:600 18px var(--head);color:var(--accent-ink)}
 .timeline h3{font-size:clamp(22px,2.6vw,30px)}
 .where{font-weight:600;margin:6px 0 10px}
