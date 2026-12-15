@@ -11,6 +11,10 @@ const icons = {
   pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-3-2 2-3 4-3 7a6 6 0 0 0 6 6Z"/></svg>',
+  translate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 5 8M10 5c-.5 3-2.5 6-6 8"/><path d="m13 21 4-10 4 10M14.5 17.5h5"/></svg>',
+  game: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M17 5h4v4h-4zM19 13v2M19 18v.01"/></svg>',
+  tool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 1-5-5L13 2z"/><path d="m3 21 6-6"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/><path d="M7 13h6M7 16h4"/></svg>',
   split: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12l6.4 6.4"/></svg>'
 };
 
@@ -22,46 +26,70 @@ const projects = [
     tags: ['Transformers', 'CRF', 'LLMs', 'seqeval']
   },
   {
-    repo: 'Dawini_Mobile_App', name: 'Dawini', cat: 'apps', icon: 'pill',
-    meta: 'Flutter · team',
-    text: 'A medication companion that reminds patients, and older people above all, to take the right dose at the right time, and keeps caregivers in the loop.',
-    tags: ['Flutter', 'Dart', 'Offline']
+    repo: 'Dzeloq', name: 'Dzeloq', cat: 'ai', icon: 'translate',
+    meta: 'PyTorch · 2024',
+    text: 'Translates Algerian Darija into Modern Standard Arabic. NLLB-200 and M2M100 fine-tuned on 149k+ sentence pairs I gathered and cleaned, ahead of GPT-3.5 and Gemma 2 on dialect-specific tests.',
+    tags: ['NLLB-200', 'M2M100', 'Hugging Face']
   },
   {
-    repo: 'khademni', name: 'Khademni', cat: 'apps', icon: 'briefcase',
-    meta: 'PHP · team',
-    text: 'A job platform for Algerians. Employers post offers, workers show their skills, and anyone can hire help for a task.',
-    tags: ['PHP', 'Bootstrap', 'JavaScript']
+    repo: 'ReInforcement_Learning_Project', name: 'Social Deduction Game AI', cat: 'ai', icon: 'game',
+    meta: 'Python · 2025',
+    text: 'DQN agents that play a social-deduction game, helped by a local LLM that reads clues in natural language. 100% clue accuracy and 86% voting accuracy in simulated rounds.',
+    tags: ['DQN', 'Local LLM', 'Multi-agent']
   },
   {
-    repo: 'Power-Plant-Energy-Output-Prediction', name: 'Power Plant Output', cat: 'ai', icon: 'bolt',
+    repo: 'Power-Plant-Energy-Output-Prediction', name: 'Energy Output Prediction', cat: 'ai', icon: 'bolt',
     meta: 'Jupyter',
     text: 'Several machine learning models compared to predict the energy output of a combined-cycle power plant from real environmental and operating data.',
     tags: ['Machine learning', 'Regression', 'Jupyter']
   },
   {
-    repo: 'ai-search-algorithms-toolbox', name: 'AI Search Toolbox', cat: 'cs', icon: 'graph',
-    meta: 'Python · team',
-    text: 'BFS, DFS, UCS, A*, depth-limited and bidirectional search, plus a genetic algorithm with its own GUI. Built for learning and teaching.',
-    tags: ['Python', 'Tkinter', 'Search']
+    repo: 'devknife', name: 'DevKnife', cat: 'apps', icon: 'tool',
+    meta: 'JavaScript · 2026',
+    text: 'Twelve everyday developer tools in one fast, private, offline tab: JSON, diff, JWT, regex, encoders, timestamps, cron, hashes, UUIDs and colours, with a command palette and smart paste.',
+    tags: ['Vanilla JS', 'Offline', 'EN · FR · AR']
   },
   {
-    repo: 'Intensive_Care_Unit_Management_System', name: 'ICU Management System', cat: 'cs', icon: 'pulse',
-    meta: 'C++',
-    text: 'An intensive care unit simulator that handles patient records with AVL and binary search trees, with a report comparing their performance.',
-    tags: ['C++', 'AVL tree', 'BST']
+    repo: 'memora', name: 'Memora', cat: 'apps', icon: 'cards',
+    meta: 'JavaScript · 2026',
+    text: 'Spaced-repetition flashcards that live in your browser, scheduled with SM-2, with study stats and import and export. No account needed.',
+    tags: ['SM-2', 'Offline', 'EN · FR · AR']
   },
   {
     repo: 'streakly', name: 'Streakly', cat: 'apps', icon: 'flame',
     meta: 'JavaScript · 2026',
-    text: 'An offline habit tracker with streaks and a calendar heatmap. Your data stays in your browser. English, French and Arabic.',
-    tags: ['Vanilla JS', 'Offline', 'i18n']
+    text: 'An offline habit tracker with streaks and a calendar heatmap. Your data stays in your browser.',
+    tags: ['Vanilla JS', 'Offline', 'EN · FR · AR']
   },
   {
     repo: 'evensplit', name: 'EvenSplit', cat: 'apps', icon: 'split',
     meta: 'JavaScript · 2026',
-    text: 'Split trip or flat costs fairly and settle up in the fewest transfers, exact to the cent. Works offline, in three languages.',
-    tags: ['Vanilla JS', 'Algorithms', 'i18n']
+    text: 'Split trip or flat costs fairly and settle up in the fewest transfers, exact to the cent. Works offline.',
+    tags: ['Vanilla JS', 'Algorithms', 'EN · FR · AR']
+  },
+  {
+    repo: 'Dawini_Mobile_App', name: 'Dawini', cat: 'apps', icon: 'pill',
+    meta: 'Flutter · 2023',
+    text: 'A medication-adherence app for older patients and their caregivers, with reminder scheduling, secure local storage and offline support.',
+    tags: ['Flutter', 'Kotlin', 'Offline']
+  },
+  {
+    repo: 'khademni', name: 'Khademni', cat: 'apps', icon: 'briefcase',
+    meta: 'PHP · team',
+    text: 'A job platform for the Algerian market. Employers post offers, workers show their skills, and anyone can hire help for a task.',
+    tags: ['PHP', 'Bootstrap', 'JavaScript']
+  },
+  {
+    repo: 'ai-search-algorithms-toolbox', name: 'AI Search Toolbox', cat: 'cs', icon: 'graph',
+    meta: 'Python · 2023',
+    text: 'BFS, DFS, UCS, A*, depth-limited and bidirectional search, plus a genetic algorithm with its own GUI. Built by a team of five as a teaching reference.',
+    tags: ['Python', 'Tkinter', 'Search']
+  },
+  {
+    repo: 'Intensive_Care_Unit_Management_System', name: 'ICU Management System', cat: 'cs', icon: 'pulse',
+    meta: 'C++ · team lead',
+    text: 'An intensive care unit simulator that handles patient records with AVL and binary search trees, with a benchmark comparing the two.',
+    tags: ['C++', 'AVL tree', 'BST']
   }
 ];
 
