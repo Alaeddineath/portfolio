@@ -2,7 +2,7 @@
 
 My personal site: who I am, what I work on, and my best public projects.
 
-AI and data science engineer (ENSIA, 2026). I build natural language interfaces for enterprise data, from named-entity recognition on French OLAP queries to hybrid deterministic and LLM pipelines.
+I'm an AI and data science engineer (ENSIA, 2026). Most of my work is NLP on company data, like entity recognition on French OLAP questions and pipelines that mix fixed rules with an LLM.
 
 ## What's inside
 

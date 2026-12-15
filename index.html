@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATAMNA Alaeddine · AI Engineer</title>
-<meta name="description" content="ATAMNA Alaeddine, AI and data science engineer. Natural language interfaces for enterprise data, named-entity recognition for OLAP queries, and applied machine learning.">
+<meta name="description" content="ATAMNA Alaeddine, AI and data science engineer. I mostly work on NLP, so people can ask questions about company data in normal language.">
 <meta property="og:title" content="ATAMNA Alaeddine · AI Engineer">
-<meta property="og:description" content="AI and data science engineer building natural language interfaces for enterprise data.">
+<meta property="og:description" content="AI and data science engineer. I mostly work on NLP and company data.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#00a862">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -52,7 +52,7 @@
       <div class="hero-copy">
         <p class="kicker"><span class="dot"></span>AI and data science engineer · ENSIA 2026</p>
         <h1 class="hero-title split-chars">ATAMNA<br>Alaeddine</h1>
-        <p class="lede">I build NLP systems that let people ask their data questions in plain language, and get answers they can trust.</p>
+        <p class="lede">I build NLP tools so people can ask questions about their data in normal language and get the right answer.</p>
         <div class="hero-cta">
           <a class="btn magnetic" href="#work">See my work</a>
           <a class="link-arrow" href="#contact">Get in touch</a>
@@ -69,7 +69,7 @@
           <p class="ner-label">Cube query</p>
           <pre class="ner-mdx"><code></code></pre>
         </div>
-        <figcaption>Illustration of my final-year work: natural language to OLAP.</figcaption>
+        <figcaption>A small demo of my final year project: a French question turned into an OLAP query.</figcaption>
       </figure>
     </div>
 
@@ -89,7 +89,7 @@
         </figure>
         <div>
           <h2 class="eyebrow-title reveal">About</h2>
-          <p class="about-text scrub">I'm an AI and data science engineer from ENSIA Algiers, with a combined engineer's and master's degree. I like the point where language models meet real business data: messy questions, strict schemas, and people who need the right number the first time. For my dissertation I built a French assistant that lets Air Algérie staff query their data warehouse without writing a line of MDX. I've also translated Algerian Darija into Modern Standard Arabic better than GPT-3.5, trained game agents with reinforcement learning, and won national AI competitions along the way.</p>
+          <p class="about-text scrub">I'm an AI and data science engineer. I studied at ENSIA in Algiers, where I got an engineer's degree and a master's degree together. What I enjoy most is using language models on real company data. People ask messy questions, the data has a strict structure, and they still need the right number. For my final year project I built a French assistant at Air Algérie, so staff can ask the data warehouse a question without writing any MDX. Before that, I trained a model that translates Algerian Darija to Modern Standard Arabic, and it did better than GPT-3.5. I also made game agents with reinforcement learning, and I won some national AI competitions on the way.</p>
         </div>
       </div>
 
@@ -114,31 +114,31 @@
   <section class="case" id="work">
     <div class="wrap">
       <p class="case-kicker reveal">Featured · Dissertation at Air Algérie</p>
-      <h2 class="case-title split-words">Ask the data warehouse in plain French.</h2>
+      <h2 class="case-title split-words">Ask the data warehouse a question in French.</h2>
       <div class="case-grid">
         <div class="case-copy reveal">
-          <p>Business users at Air Algérie depended on a small group of BI analysts to write MDX by hand. I built a French assistant that takes their question, asks them to clarify when it's ambiguous, writes the cube query and streams the answer back with charts. Exact steps stay deterministic, and a self-hosted Gemma model handles the parts that need flexibility. No cube data leaves the company network.</p>
+          <p>At Air Algérie, business users needed a small team of BI analysts every time they wanted a number, and the analysts wrote the MDX queries by hand. So I built an assistant in French. You type your question, and if it's not clear, it asks you what you mean. Then it writes the cube query and streams the answer back with charts. The parts that must be exact use fixed rules. A Gemma model running on the company's own servers handles the rest, so the cube data never leaves the company network.</p>
           <div class="stats">
             <div><b class="count" data-to="96.6" data-dec="1" data-suf="%">96.6%</b><span>micro-F1 on entity tagging</span></div>
-            <div><b class="count" data-to="48701">48,701</b><span>French queries in a dataset I built</span></div>
-            <div><b class="count" data-to="1.5" data-dec="1" data-suf=" s">1.5 s</b><span>median reply after a clarification, down from 5.7 s</span></div>
+            <div><b class="count" data-to="48701">48,701</b><span>French questions in the dataset I built</span></div>
+            <div><b class="count" data-to="1.5" data-dec="1" data-suf=" s">1.5 s</b><span>median answer time after a clarification (it was 5.7 s before)</span></div>
           </div>
         </div>
         <div class="pipe reveal" aria-label="The 8-step pipeline">
-          <p class="pipe-title">The pipeline, step by step</p>
+          <p class="pipe-title">How it works, step by step</p>
           <ol class="pipe-steps"></ol>
         </div>
       </div>
       <div class="case-grid bench">
         <div class="case-copy reveal">
           <h3>Choosing the tagger</h3>
-          <p>Before building the pipeline, I benchmarked five ways to tag 51 entity types in French cube questions. Fine-tuned transformers came out on top. A 7B LLM with a few examples scored far lower and ran thousands of times slower, which is why a trained tagger sits at the core.</p>
+          <p>Before I built the pipeline, I tested five ways to tag 51 entity types in French cube questions. The fine-tuned transformers did best. A 7B LLM with a few examples scored much lower and was thousands of times slower. That's why the pipeline uses a trained tagger at its core.</p>
           <a class="btn btn-light magnetic" href="https://github.com/Alaeddineath/french-olap-ner-benchmark" rel="noopener">Read the benchmark code</a>
         </div>
         <div class="f1 reveal" role="img" aria-label="Entity-level F1 micro by approach: XLM-RoBERTa 0.969, CamemBERT 0.966, BiLSTM with CharCNN and CRF 0.964, CRF 0.922, Qwen2.5-7B few-shot 0.204">
           <p class="f1-title">Entity F1 on the benchmark test set</p>
           <div class="f1-rows"></div>
-          <p class="f1-note">Micro F1, from the paper. The LLM was scored on a 1,000-question sample.</p>
+          <p class="f1-note">Micro F1, from the paper. The LLM was tested on a sample of 1,000 questions.</p>
         </div>
       </div>
     </div>
@@ -148,7 +148,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="split-words">Selected projects</h2>
-        <p class="reveal">From research code and translation models to apps people use offline.</p>
+        <p class="reveal">Research code and models, plus some small apps that work offline.</p>
       </div>
       <div class="filters reveal" role="group" aria-label="Filter projects">
         <button class="chip is-on" data-f="all" aria-pressed="true">All</button>
@@ -165,7 +165,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="split-words">On the podium</h2>
-        <p class="reveal">National AI competitions where I placed, plus the talks I've given and the teams I've mentored.</p>
+        <p class="reveal">National AI competitions I placed in. Under them you'll find my talks and mentoring.</p>
       </div>
       <div class="podium"></div>
       <ul class="award-list"></ul>
@@ -180,30 +180,30 @@
       <ol class="timeline">
         <li class="reveal">
           <span class="when">Now</span>
-          <div><h3>AI Engineer</h3><p class="where">Sonatrach Management Academy</p><p>Finding practical AI solutions to problems the company already has, with a focus on language models and enterprise data.</p></div>
+          <div><h3>AI Engineer</h3><p class="where">Sonatrach Management Academy</p><p>I look for practical ways to use AI on problems the company already has, mostly with language models and company data.</p></div>
         </li>
         <li class="reveal">
           <span class="when">Sep 2025 – Jun 2026</span>
-          <div><h3>AI Engineering Intern</h3><p class="where">Air Algérie, Information Systems Division</p><p>Designed and built the French conversational assistant for the company's OLAP cube, from the 8-step pipeline to the Flask backend and the Next.js chat interface.</p></div>
+          <div><h3>AI Engineering Intern</h3><p class="where">Air Algérie, Information Systems Division</p><p>I designed and built the French chat assistant for the company's OLAP cube. I did the 8-step pipeline, the Flask backend and the Next.js chat interface.</p></div>
         </li>
         <li class="reveal">
           <span class="when">Sep 2021 – Jun 2026</span>
-          <div><h3>Engineer's and Master's degree, AI and Data Science</h3><p class="where">ENSIA, Algiers</p><p>Dissertation: "Natural Language Querying of OLAP Cubes: A Hybrid Deterministic-LLM Pipeline for French MDX Generation", defended on June 14, 2026.</p></div>
+          <div><h3>Engineer's and Master's degree, AI and Data Science</h3><p class="where">ENSIA, Algiers</p><p>My thesis was "Natural Language Querying of OLAP Cubes: A Hybrid Deterministic-LLM Pipeline for French MDX Generation". I defended it on June 14, 2026.</p></div>
         </li>
         <li class="reveal">
           <span class="when">Sep – Oct 2024</span>
-          <div><h3>Industrial Intern</h3><p class="where">Sonatrach · Algiers, Boumerdès, Hassi R'mel</p><p>A month across the oil and gas value chain, with a week at the Hassi R'mel gas field and visits to IAP and CRD Boumerdès.</p></div>
+          <div><h3>Industrial Intern</h3><p class="where">Sonatrach · Algiers, Boumerdès, Hassi R'mel</p><p>One month seeing the oil and gas chain from start to end. I spent a week at the Hassi R'mel gas field and visited IAP and CRD in Boumerdès.</p></div>
         </li>
       </ol>
-      <p class="certs reveal">Also: AI Agents Course from Hugging Face · 3D Printing Certificate, ENSIA and École Polytechnique d'Oran</p>
+      <p class="certs reveal">Certificates: AI Agents Course from Hugging Face · 3D Printing Certificate, ENSIA and École Polytechnique d'Oran</p>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
       <p class="kicker light reveal"><span class="dot"></span>Contact</p>
-      <h2 class="contact-title split-words">Have a data problem that should speak French, Arabic or English?</h2>
-      <p class="contact-note reveal">Open to AI and ML engineering, NLP and applied research roles, on site or remote.</p>
+      <h2 class="contact-title split-words">Working on a data or NLP problem? Write to me.</h2>
+      <p class="contact-note reveal">I'm open to roles in AI and ML engineering, NLP or applied research. On site or remote both work for me.</p>
       <a class="btn btn-big magnetic" href="mailto:alaeddine.atamna@ensia.edu.dz">alaeddine.atamna@ensia.edu.dz</a>
       <ul class="socials reveal">
         <li><a class="link-arrow" href="https://www.linkedin.com/in/alaeddine-atamna" rel="noopener">LinkedIn</a></li>

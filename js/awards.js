@@ -2,11 +2,11 @@
 {
 const podium = [
   { rank: '1st', event: 'DataHack 3.0', by: 'Club Scientifique de l\'ESI', when: 'Feb 2026',
-    text: 'Solved seven data science challenges in a national datathon.', photo: 'assets/awards/datahack-3.jpg' },
+    text: 'A national datathon where I solved seven data science challenges.', photo: 'assets/awards/datahack-3.jpg' },
   { rank: '2nd', event: 'HAICK25 AI Datathon', by: 'ESI Algiers', when: 'Jun 2025',
-    text: 'A three-day applied machine learning challenge.', photo: 'assets/awards/haick-2025.jpg' },
+    text: 'Three days of applied machine learning problems.', photo: 'assets/awards/haick-2025.jpg' },
   { rank: '3rd', event: 'National AI Hackathon', by: 'El Bayadh University', when: 'Nov 2025',
-    text: 'A national hackathon on applied artificial intelligence.', photo: ['assets/awards/el-bayadh-team.jpg', 'assets/awards/el-bayadh-ceremony.jpg'] }
+    text: 'A national hackathon about applied AI.', photo: ['assets/awards/el-bayadh-team.jpg', 'assets/awards/el-bayadh-ceremony.jpg'] }
 ];
 const more = [
   ['5th place', 'Forsatic AI Competition', '2025'],
@@ -15,11 +15,11 @@ const more = [
 ];
 const talks = [
   { when: '2026', title: 'Mentor at HAICK 2026', where: 'HAICK AI hackathon',
-    text: 'Back at HAICK a year after placing 2nd, this time on the other side of the table, mentoring the teams competing.', photo: 'assets/awards/haick-2026-mentor.jpg' },
+    text: 'I came back to HAICK a year after taking 2nd place. This time I was a mentor for the teams.', photo: 'assets/awards/haick-2026-mentor.jpg' },
   { when: 'Dec 2025', title: 'The end-to-end deep learning workflow', where: 'AI DataCamp, School of AI, ESI Algiers',
-    text: 'Lecture and hands-on workshop: data preparation, choosing an architecture, training fundamentals, spotting overfitting and picking the right metrics.', photo: null },
+    text: 'A lecture and a hands-on workshop. I covered data preparation, how to choose an architecture and the basics of training. We also looked at how to spot overfitting and pick the right metrics.', photo: null },
   { when: 'Apr 2023', title: 'C++ fundamentals, live', where: 'Bits and Bytes, SCN Ngaous, Batna',
-    text: 'Live coding and Q&A for a university audience.', photo: null }
+    text: 'Live coding and questions from university students.', photo: null }
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
