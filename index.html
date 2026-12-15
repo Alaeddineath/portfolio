@@ -105,20 +105,30 @@
 
   <section class="case" id="work">
     <div class="wrap">
-      <p class="case-kicker reveal">Featured research · ENSIA master thesis</p>
-      <h2 class="case-title split-words">Which model reads a French business question best?</h2>
+      <p class="case-kicker reveal">Featured · Dissertation at Air Algérie</p>
+      <h2 class="case-title split-words">Ask the data warehouse in plain French.</h2>
       <div class="case-grid">
         <div class="case-copy reveal">
-          <p>I benchmarked five ways to find entities like cities, dates and measures in French questions about an airline OLAP cube. Fine-tuned transformers came out on top. A 7B LLM with only a few examples scored far lower and ran thousands of times slower, which is why the production pipeline keeps a trained tagger at its core.</p>
+          <p>Business users at Air Algérie depended on a small group of BI analysts to write MDX by hand. I built a French assistant that takes their question, asks them to clarify when it's ambiguous, writes the cube query and streams the answer back with charts. Exact steps stay deterministic, and a self-hosted Gemma model handles the parts that need flexibility. No cube data leaves the company network.</p>
           <div class="stats">
-            <div><b class="count" data-to="48701">48,701</b><span>French queries</span></div>
-            <div><b class="count" data-to="51">51</b><span>entity types</span></div>
-            <div><b class="count" data-to="0.969" data-dec="3">0.969</b><span>best entity F1</span></div>
+            <div><b class="count" data-to="96.6" data-dec="1" data-suf="%">96.6%</b><span>micro-F1 on entity tagging</span></div>
+            <div><b class="count" data-to="48701">48,701</b><span>French queries in a dataset I built</span></div>
+            <div><b class="count" data-to="1.5" data-dec="1" data-suf=" s">1.5 s</b><span>median reply after a clarification, down from 5.7 s</span></div>
           </div>
-          <a class="btn btn-light magnetic" href="https://github.com/Alaeddineath/french-olap-ner-benchmark" rel="noopener">Read the code</a>
+        </div>
+        <div class="pipe reveal" aria-label="The 8-step pipeline">
+          <p class="pipe-title">The pipeline, step by step</p>
+          <ol class="pipe-steps"></ol>
+        </div>
+      </div>
+      <div class="case-grid bench">
+        <div class="case-copy reveal">
+          <h3>Choosing the tagger</h3>
+          <p>Before building the pipeline, I benchmarked five ways to tag 51 entity types in French cube questions. Fine-tuned transformers came out on top. A 7B LLM with a few examples scored far lower and ran thousands of times slower, which is why a trained tagger sits at the core.</p>
+          <a class="btn btn-light magnetic" href="https://github.com/Alaeddineath/french-olap-ner-benchmark" rel="noopener">Read the benchmark code</a>
         </div>
         <div class="f1 reveal" role="img" aria-label="Entity-level F1 micro by approach: XLM-RoBERTa 0.969, CamemBERT 0.966, BiLSTM with CharCNN and CRF 0.964, CRF 0.922, Qwen2.5-7B few-shot 0.204">
-          <p class="f1-title">Entity F1 on the test set</p>
+          <p class="f1-title">Entity F1 on the benchmark test set</p>
           <div class="f1-rows"></div>
           <p class="f1-note">Micro F1, from the paper. The LLM was scored on a 1,000-question sample.</p>
         </div>

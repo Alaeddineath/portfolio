@@ -136,9 +136,9 @@ if (!hasGsap || reduce) {
 
   // --- Counters ---
   $$('.count').forEach(el => {
-    const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
+    const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '';
     const o = { v: 0 };
-    const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+    const fmt = v => (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suf;
     el.textContent = fmt(0);
     gsap.to(o, {
       v: to, duration: 1.8, ease: 'power3.out',
@@ -146,6 +146,22 @@ if (!hasGsap || reduce) {
       scrollTrigger: { trigger: el, start: 'top 90%', once: true }
     });
   });
+
+  // --- Pipeline: steps light up one by one as the panel scrolls past ---
+  const pipeSteps = $$('.pipe-steps li');
+  const pipeList = document.querySelector('.pipe-steps');
+  if (pipeList && pipeSteps.length) {
+    pipeSteps.forEach(li => li.classList.remove('lit'));
+    pipeList.style.setProperty('--fill', 0);
+    ScrollTrigger.create({
+      trigger: pipeList, start: 'top 75%', end: 'bottom 45%', scrub: true,
+      onUpdate: self => {
+        const p = self.progress;
+        pipeList.style.setProperty('--fill', p.toFixed(3));
+        pipeSteps.forEach((li, i) => li.classList.toggle('lit', p >= i / (pipeSteps.length - 1) - .001));
+      }
+    });
+  }
 
   // --- F1 bars grow ---
   gsap.from('.f1-row .bar i', {

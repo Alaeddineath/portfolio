@@ -97,6 +97,20 @@ if (cards) {
   });
 }
 
+// The 8 stages of the Air Algérie assistant (from my dissertation)
+const steps = [
+  ['Reformulate and classify', 'Gemma rewrites the question and detects the intent'],
+  ['Tag entities', 'Fine-tuned XLM-RoBERTa over 51 domain labels'],
+  ['Enhance with the lexicon', 'Domain vocabulary fills what the tagger misses'],
+  ['Link measures', 'multilingual-e5 retrieval with a calibrated confidence gate'],
+  ['Assign roles', 'Gemma decides measure, group-by or filter'],
+  ['Link dimensions', 'Five tiers, with a fuzzy fallback'],
+  ['Assemble MDX', 'Templates filled from the catalog\'s unique names'],
+  ['Run and reply', 'Executed on premise, answer streamed back in French']
+];
+const pipe = document.querySelector('.pipe-steps');
+if (pipe) pipe.innerHTML = steps.map(([t, d], i) => `<li class="lit"><i>${i + 1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+
 // F1 chart rows (numbers from the paper's README)
 const f1 = [
   ['XLM-RoBERTa-base', 0.969],
