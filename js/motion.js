@@ -218,6 +218,19 @@ if (!hasGsap || reduce) {
     }
   }
 
+  // Portrait: unveils from the bottom, then drifts with scroll
+  const portrait = document.querySelector('.portrait');
+  if (portrait) {
+    gsap.fromTo(portrait, { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.4, ease: 'expo.inOut',
+      scrollTrigger: { trigger: portrait, start: 'top 80%' }
+    });
+    gsap.fromTo(portrait.querySelector('img'), { yPercent: -10, scale: 1.15 }, {
+      yPercent: 0, scale: 1, ease: 'none',
+      scrollTrigger: { trigger: portrait, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  }
+
   // Award photos drift inside their frames
   $$('.pic img').forEach(img => gsap.fromTo(img, { yPercent: -8 }, {
     yPercent: 0, ease: 'none',
