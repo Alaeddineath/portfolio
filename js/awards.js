@@ -2,11 +2,11 @@
 {
 const podium = [
   { rank: '1st', event: 'DataHack 3.0', by: 'Club Scientifique de l\'ESI', when: 'Feb 2026',
-    text: 'Solved seven data science challenges in a national datathon.', photo: null },
+    text: 'Solved seven data science challenges in a national datathon.', photo: 'assets/awards/datahack-3.jpg' },
   { rank: '2nd', event: 'HAICK25 AI Datathon', by: 'ESI Algiers', when: 'Jun 2025',
-    text: 'A three-day applied machine learning challenge.', photo: null },
+    text: 'A three-day applied machine learning challenge.', photo: 'assets/awards/haick-2025.jpg' },
   { rank: '3rd', event: 'National AI Hackathon', by: 'El Bayadh University', when: 'Nov 2025',
-    text: 'A national hackathon on applied artificial intelligence.', photo: null }
+    text: 'A national hackathon on applied artificial intelligence.', photo: ['assets/awards/el-bayadh-team.jpg', 'assets/awards/el-bayadh-ceremony.jpg'] }
 ];
 const more = [
   ['5th place', 'Forsatic AI Competition', '2025'],
@@ -21,9 +21,13 @@ const talks = [
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pic = (p, alt, label) => p
-  ? `<div class="pic"><img src="${esc(p)}" alt="${esc(alt)}" loading="lazy"></div>`
-  : `<div class="pic pic-empty" aria-hidden="true"><span>${esc(label)}</span></div>`;
+// `photo` can be one path or a list; two photos crossfade.
+const pic = (p, alt, label) => {
+  if (!p) return `<div class="pic pic-empty" aria-hidden="true"><span>${esc(label)}</span></div>`;
+  const list = [].concat(p);
+  return `<div class="pic${list.length > 1 ? ' pic-duo' : ''}">${list.map((src, i) =>
+    `<img src="${esc(src)}" alt="${i ? '' : esc(alt)}" loading="lazy">`).join('')}</div>`;
+};
 
 const pod = document.querySelector('.podium');
 if (pod) pod.innerHTML = podium.map(a => `

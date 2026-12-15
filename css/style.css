@@ -168,8 +168,12 @@ img,svg{display:block}
 .awards{background:var(--mist);padding:clamp(90px,12vw,150px) 0;margin-bottom:clamp(90px,12vw,150px)}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .award{background:var(--bg);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-.pic{aspect-ratio:4/3;overflow:hidden;background:var(--ink)}
-.pic img{width:100%;height:118%;object-fit:cover;display:block}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink)}
+.pic img{position:absolute;left:0;top:0;width:100%;height:118%;object-fit:cover;display:block}
+.pic-duo img+img{animation:duo 10s ease-in-out infinite}
+@keyframes duo{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.award:hover .pic img{scale:1.04}
+.pic img{transition:scale .8s cubic-bezier(.2,.7,.2,1)}
 .pic-empty{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#35d68f,var(--accent) 45%,#00663b)}
 .pic-empty span{font:700 clamp(64px,9vw,120px)/1 var(--head);letter-spacing:-.05em;color:#fff}
 .award-body{padding:22px 24px 26px;display:grid;gap:6px}
