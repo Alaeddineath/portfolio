@@ -11,7 +11,7 @@ I'm an AI engineer (ENSIA, 2026). I build AI solutions, and I also build website
 - **Projects:** cards for my best repositories, with filters for AI and data, web and mobile, and algorithms.
 - **Awards and talks:** national AI competition podiums and invited talks. Photos go in `assets/awards/` and are set in `js/awards.js`.
 - **Path:** work and education.
-- **Contact:** email, LinkedIn and GitHub.
+- **Contact:** email, phone, LinkedIn and GitHub.
 
 ## Built with
 
