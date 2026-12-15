@@ -218,6 +218,12 @@ if (!hasGsap || reduce) {
     }
   }
 
+  // Award photos drift inside their frames
+  $$('.pic img').forEach(img => gsap.fromTo(img, { yPercent: -8 }, {
+    yPercent: 0, ease: 'none',
+    scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+  }));
+
   // Hero parallax: the panel drifts up slower than the page
   gsap.to('.ner', {
     yPercent: -12, ease: 'none',
