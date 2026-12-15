@@ -1,72 +1,77 @@
-// Hero illustration: a French question is typed, its entities light up,
-// and a cube query is written from them. Sample questions only.
+// Hero panel: cycles through a few things I've built (AI, web, mobile).
+// For each one, the description is typed, the stack shows up, then a short
+// sample of code is written. The code is a simplified sketch, not the repo.
 {
-const C = { measure: '#00d27a', origin: '#5ab0ff', dest: '#ffb547', time: '#ff7ac6', agg: '#b79bff' };
-const label = { measure: 'Measure', origin: 'Origin city', dest: 'Destination city', time: 'Period', agg: 'Breakdown' };
+const C = { AI: '#00d27a', Web: '#5ab0ff', Mobile: '#ffb547' };
 
 const samples = [
   {
-    parts: [['Chiffre d\'affaires', 'measure'], [' des vols '], ['Alger', 'origin'], [' vers '], ['Paris', 'dest'], [' en '], ['mars 2025', 'time']],
-    mdx: 'SELECT [Measures].[Revenue] ON 0\nFROM [Flights]\nWHERE ( [Origin].[City].[Alger],\n        [Destination].[City].[Paris],\n        [Time].[Month].[2025-03] )'
+    kind: 'AI', name: 'Dzeloq',
+    line: 'Translate Algerian Darija into Modern Standard Arabic',
+    tags: ['PyTorch', 'NLLB-200', 'M2M100'],
+    code: 'model = AutoModelForSeq2SeqLM.from_pretrained(checkpoint)\nbatch = tokenizer(darija, return_tensors="pt", padding=True)\nmsa = model.generate(**batch, max_new_tokens=128)'
   },
   {
-    parts: [['Nombre de passagers', 'measure'], [' '], ['par mois', 'agg'], [' depuis '], ['Oran', 'origin'], [' en '], ['2024', 'time']],
-    mdx: 'SELECT [Measures].[Passengers] ON 0,\n       [Time].[Month].Members ON 1\nFROM [Flights]\nWHERE ( [Origin].[City].[Oran],\n        [Time].[Year].[2024] )'
+    kind: 'Web', name: 'DevKnife',
+    line: 'Twelve developer tools in one browser tab that works offline',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    code: 'const tools = { json, diff, jwt, regex, cron, hash };\npalette.on("pick", id => open(tools[id]));\npaste.on("text", text => open(guessTool(text)));'
   },
   {
-    parts: [['Taux de remplissage', 'measure'], [' des vols vers '], ['Istanbul', 'dest'], [' '], ['par trimestre', 'agg']],
-    mdx: 'SELECT [Measures].[Load Factor] ON 0,\n       [Time].[Quarter].Members ON 1\nFROM [Flights]\nWHERE ( [Destination].[City].[Istanbul] )'
+    kind: 'Mobile', name: 'Dawini',
+    line: 'Medicine reminders for older patients, even offline',
+    tags: ['Flutter', 'Dart'],
+    code: 'await reminders.schedule(\n  medicine: dose.name,\n  at: dose.time,\n  repeat: RepeatInterval.daily,\n);'
   }
 ];
 
 const q = document.querySelector('.ner-query');
 const ents = document.querySelector('.ner-ents');
-const mdx = document.querySelector('.ner-mdx code');
+const code = document.querySelector('.ner-mdx code');
+const kind = document.querySelector('.ner-bar b');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const chip = (s, t) => `<i></i>${esc(t)}`;
 
-function paint(s, typed, lit) {
-  // typed: number of characters shown; lit: whether entities are highlighted
-  let left = typed, html = '';
-  for (const [text, type] of s.parts) {
-    if (left <= 0) break;
-    const shown = esc(text.slice(0, left));
-    left -= text.length;
-    html += type ? `<span class="tok${lit ? ' on' : ''}" style="--c:${C[type]}">${shown}</span>` : shown;
-  }
-  q.innerHTML = html + (lit ? '' : '<span class="caret"></span>');
+function head(s) {
+  if (!kind) return;
+  kind.innerHTML = `<span class="kind" style="--c:${C[s.kind]}">${s.kind}</span> ${esc(s.name)}`;
 }
 
 function showStatic(s) {
-  paint(s, 1e9, true);
-  ents.innerHTML = s.parts.filter(p => p[1]).map(([t, k]) => `<li style="--c:${C[k]}"><i></i>${esc(t)}<em>${label[k]}</em></li>`).join('');
-  mdx.textContent = s.mdx;
+  head(s);
+  q.textContent = s.line;
+  ents.innerHTML = s.tags.map(t => `<li style="--c:${C[s.kind]}">${chip(s, t)}</li>`).join('');
+  code.textContent = s.code;
 }
 
 async function play(s) {
-  const total = s.parts.reduce((n, p) => n + p[0].length, 0);
+  head(s);
   ents.innerHTML = '';
-  mdx.textContent = '';
-  for (let i = 0; i <= total; i++) { paint(s, i, false); await sleep(38); }
-  await sleep(350);
-  paint(s, total, true);
-  for (const [t, k] of s.parts.filter(p => p[1])) {
+  code.textContent = '';
+  for (let i = 0; i <= s.line.length; i++) {
+    q.innerHTML = esc(s.line.slice(0, i)) + '<span class="caret"></span>';
+    await sleep(34);
+  }
+  await sleep(300);
+  q.textContent = s.line;
+  for (const t of s.tags) {
     const li = document.createElement('li');
-    li.style.setProperty('--c', C[k]);
-    li.innerHTML = `<i></i>${esc(t)}<em>${label[k]}</em>`;
+    li.style.setProperty('--c', C[s.kind]);
+    li.innerHTML = chip(s, t);
     li.className = 'pop';
     ents.appendChild(li);
-    await sleep(260);
+    await sleep(240);
   }
   await sleep(250);
-  for (let i = 0; i <= s.mdx.length; i += 3) { mdx.textContent = s.mdx.slice(0, i); await sleep(16); }
-  mdx.textContent = s.mdx;
+  for (let i = 0; i <= s.code.length; i += 3) { code.textContent = s.code.slice(0, i); await sleep(16); }
+  code.textContent = s.code;
   await sleep(3200);
 }
 
-if (q && ents && mdx) {
+if (q && ents && code) {
   showStatic(samples[0]);
   if (!reduce) {
     let i = 1, visible = true;

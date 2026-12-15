@@ -124,11 +124,6 @@ if (!hasGsap || reduce) {
     });
   });
 
-  // --- Case band rises with a slight scale, like a sheet sliding up ---
-  gsap.from('.case', {
-    scale: .94, borderRadius: '80px', ease: 'none',
-    scrollTrigger: { trigger: '.case', start: 'top bottom', end: 'top 35%', scrub: true }
-  });
   gsap.from('.contact', {
     scale: .94, ease: 'none',
     scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 40%', scrub: true }
@@ -145,28 +140,6 @@ if (!hasGsap || reduce) {
       onUpdate: () => { el.textContent = fmt(o.v); },
       scrollTrigger: { trigger: el, start: 'top 90%', once: true }
     });
-  });
-
-  // --- Pipeline: steps light up one by one as the panel scrolls past ---
-  const pipeSteps = $$('.pipe-steps li');
-  const pipeList = document.querySelector('.pipe-steps');
-  if (pipeList && pipeSteps.length) {
-    pipeSteps.forEach(li => li.classList.remove('lit'));
-    pipeList.style.setProperty('--fill', 0);
-    ScrollTrigger.create({
-      trigger: pipeList, start: 'top 75%', end: 'bottom 45%', scrub: true,
-      onUpdate: self => {
-        const p = self.progress;
-        pipeList.style.setProperty('--fill', p.toFixed(3));
-        pipeSteps.forEach((li, i) => li.classList.toggle('lit', p >= i / (pipeSteps.length - 1) - .001));
-      }
-    });
-  }
-
-  // --- F1 bars grow ---
-  gsap.from('.f1-row .bar i', {
-    scaleX: 0, transformOrigin: '0 50%', duration: 1.4, ease: 'expo.out', stagger: .12,
-    scrollTrigger: { trigger: '.f1', start: 'top 80%' }
   });
 
   // --- Project cards: staggered entrance + gentle tilt ---

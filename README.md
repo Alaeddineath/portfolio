@@ -2,14 +2,13 @@
 
 My personal site: who I am, what I work on, and my best public projects.
 
-I'm an AI and data science engineer (ENSIA, 2026). Most of my work is NLP on company data, like entity recognition on French OLAP questions and pipelines that mix fixed rules with an LLM.
+I'm an AI engineer (ENSIA, 2026). I build AI solutions, and I also build websites and mobile apps.
 
 ## What's inside
 
-- **Hero:** an animated example of my thesis work. A French question is typed, its entities light up, and a cube query is written from them.
+- **Hero:** a panel that cycles through a few things I built (AI, web and mobile), with a short sketch of the code for each.
 - **About, skills and languages.**
-- **Featured work:** the French assistant I built for Air Algérie, its 8-step pipeline, and the NER benchmark behind it.
-- **Projects:** cards for my best repositories, with filters.
+- **Projects:** cards for my best repositories, with filters for AI and data, web and mobile, and algorithms.
 - **Awards and talks:** national AI competition podiums and invited talks. Photos go in `assets/awards/` and are set in `js/awards.js`.
 - **Path:** work and education.
 - **Contact:** email, LinkedIn and GitHub.

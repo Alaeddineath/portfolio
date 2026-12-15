@@ -20,28 +20,10 @@ const icons = {
 
 const projects = [
   {
-    repo: 'french-olap-ner-benchmark', name: 'French OLAP NER Benchmark', cat: 'ai', icon: 'brain', wide: true,
-    meta: 'Python · 2026',
-    text: 'The code for my master\'s paper at ENSIA. I compared CRF, BiLSTM-CRF, CamemBERT, XLM-RoBERTa and a few-shot LLM on 48,701 French airline cube questions. The splits have no data leaks, and the results come with bootstrap confidence intervals.',
-    tags: ['Transformers', 'CRF', 'LLMs', 'seqeval']
-  },
-  {
-    repo: 'Dzeloq', name: 'Dzeloq', cat: 'ai', icon: 'translate',
+    repo: 'Dzeloq', name: 'Dzeloq', cat: 'ai', icon: 'translate', wide: true,
     meta: 'PyTorch · 2024',
     text: 'Translates Algerian Darija into Modern Standard Arabic. I fine-tuned NLLB-200 and M2M100 on more than 149k sentence pairs that I collected and cleaned myself. On dialect tests it did better than GPT-3.5 and Gemma 2.',
     tags: ['NLLB-200', 'M2M100', 'Hugging Face']
-  },
-  {
-    repo: 'ReInforcement_Learning_Project', name: 'Social Deduction Game AI', cat: 'ai', icon: 'game',
-    meta: 'Python · 2025',
-    text: 'DQN agents that play a social deduction game. A local LLM helps them read the clues, which are written in natural language. In simulated rounds they read 100% of the clues right and voted correctly 86% of the time.',
-    tags: ['DQN', 'Local LLM', 'Multi-agent']
-  },
-  {
-    repo: 'Power-Plant-Energy-Output-Prediction', name: 'Energy Output Prediction', cat: 'ai', icon: 'bolt',
-    meta: 'Jupyter',
-    text: 'I compared several machine learning models to predict how much energy a combined-cycle power plant produces, using real environmental and operating data.',
-    tags: ['Machine learning', 'Regression', 'Jupyter']
   },
   {
     repo: 'devknife', name: 'DevKnife', cat: 'apps', icon: 'tool',
@@ -50,10 +32,34 @@ const projects = [
     tags: ['Vanilla JS', 'Offline', 'EN · FR · AR']
   },
   {
+    repo: 'Dawini_Mobile_App', name: 'Dawini', cat: 'apps', icon: 'pill',
+    meta: 'Flutter · 2023',
+    text: 'A medication app for older patients and the people who look after them. It reminds them when to take their medicine, keeps the data safe on the phone and works offline.',
+    tags: ['Flutter', 'Kotlin', 'Offline']
+  },
+  {
+    repo: 'ReInforcement_Learning_Project', name: 'Social Deduction Game AI', cat: 'ai', icon: 'game',
+    meta: 'Python · 2025',
+    text: 'DQN agents that play a social deduction game. A local LLM helps them read the clues, which are written in natural language. In simulated rounds they read 100% of the clues right and voted correctly 86% of the time.',
+    tags: ['DQN', 'Local LLM', 'Multi-agent']
+  },
+  {
     repo: 'memora', name: 'Memora', cat: 'apps', icon: 'cards',
     meta: 'JavaScript · 2026',
     text: 'Flashcards with spaced repetition that run in your browser. Reviews are planned with SM-2, and you get study stats plus import and export. You don\'t need an account.',
     tags: ['SM-2', 'Offline', 'EN · FR · AR']
+  },
+  {
+    repo: 'khademni', name: 'Khademni', cat: 'apps', icon: 'briefcase',
+    meta: 'PHP · team',
+    text: 'A job platform for Algeria. Employers post job offers and workers show their skills. You can also hire someone for a small task.',
+    tags: ['PHP', 'Bootstrap', 'JavaScript']
+  },
+  {
+    repo: 'french-olap-ner-benchmark', name: 'French OLAP NER Benchmark', cat: 'ai', icon: 'brain',
+    meta: 'Python · 2026',
+    text: 'From my final year project at Air Algérie. I compared CRF, BiLSTM-CRF, CamemBERT, XLM-RoBERTa and a few-shot LLM for tagging 51 entity types in 48,701 French airline cube questions. The fine-tuned transformers did best, and the 7B LLM was far behind.',
+    tags: ['Transformers', 'CRF', 'LLMs', 'seqeval']
   },
   {
     repo: 'streakly', name: 'Streakly', cat: 'apps', icon: 'flame',
@@ -68,16 +74,10 @@ const projects = [
     tags: ['Vanilla JS', 'Algorithms', 'EN · FR · AR']
   },
   {
-    repo: 'Dawini_Mobile_App', name: 'Dawini', cat: 'apps', icon: 'pill',
-    meta: 'Flutter · 2023',
-    text: 'A medication app for older patients and the people who look after them. It reminds them when to take their medicine, keeps the data safe on the phone and works offline.',
-    tags: ['Flutter', 'Kotlin', 'Offline']
-  },
-  {
-    repo: 'khademni', name: 'Khademni', cat: 'apps', icon: 'briefcase',
-    meta: 'PHP · team',
-    text: 'A job platform for Algeria. Employers post job offers and workers show their skills. You can also hire someone for a small task.',
-    tags: ['PHP', 'Bootstrap', 'JavaScript']
+    repo: 'Power-Plant-Energy-Output-Prediction', name: 'Energy Output Prediction', cat: 'ai', icon: 'bolt',
+    meta: 'Jupyter',
+    text: 'I compared several machine learning models to predict how much energy a combined-cycle power plant produces, using real environmental and operating data.',
+    tags: ['Machine learning', 'Regression', 'Jupyter']
   },
   {
     repo: 'ai-search-algorithms-toolbox', name: 'AI Search Toolbox', cat: 'cs', icon: 'graph',
@@ -125,31 +125,4 @@ if (cards) {
   });
 }
 
-// The 8 stages of the Air Algérie assistant (from my dissertation)
-const steps = [
-  ['Reformulate and classify', 'Gemma rewrites the question and finds what the user wants'],
-  ['Tag entities', 'Fine-tuned XLM-RoBERTa over 51 domain labels'],
-  ['Enhance with the lexicon', 'A domain word list catches what the tagger misses'],
-  ['Link measures', 'multilingual-e5 retrieval with a calibrated confidence gate'],
-  ['Assign roles', 'Gemma decides measure, group-by or filter'],
-  ['Link dimensions', 'Five tiers, with a fuzzy fallback'],
-  ['Assemble MDX', 'Templates filled from the catalog\'s unique names'],
-  ['Run and reply', 'Runs on the company servers and answers in French']
-];
-const pipe = document.querySelector('.pipe-steps');
-if (pipe) pipe.innerHTML = steps.map(([t, d], i) => `<li class="lit"><i>${i + 1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
-
-// F1 chart rows (numbers from the paper's README)
-const f1 = [
-  ['XLM-RoBERTa-base', 0.969],
-  ['CamemBERT-base', 0.966],
-  ['BiLSTM + CharCNN + CRF', 0.964],
-  ['CRF', 0.922],
-  ['Qwen2.5-7B few-shot', 0.204, 'llm']
-];
-const rows = document.querySelector('.f1-rows');
-if (rows) {
-  rows.innerHTML = f1.map(([n, v, k]) => `
-    <div class="f1-row${k ? ' ' + k : ''}"><span>${n}</span><span class="bar"><i style="--w:${v * 100}%"></i></span><b>${v.toFixed(3)}</b></div>`).join('');
-}
 }
