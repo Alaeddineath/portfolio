@@ -6,12 +6,13 @@ AI and data science engineer (ENSIA, 2026). I build natural language interfaces 
 
 ## What's inside
 
-- **Hero:** an animated example of my thesis work. A French question about flights is typed, its entities light up, and a cube query is written from them.
-- **About and skills.**
-- **Featured research:** the French OLAP NER benchmark, with the F1 results drawn as bars.
-- **Projects:** cards for my best public repositories, with filters.
+- **Hero:** an animated example of my thesis work. A French question is typed, its entities light up, and a cube query is written from them.
+- **About, skills and languages.**
+- **Featured work:** the French assistant I built for Air Algérie, its 8-step pipeline, and the NER benchmark behind it.
+- **Projects:** cards for my best repositories, with filters.
+- **Awards and talks:** national AI competition podiums and invited talks. Photos go in `assets/awards/` and are set in `js/awards.js`.
 - **Path:** work and education.
-- **Contact.**
+- **Contact:** email, LinkedIn and GitHub.
 
 ## Built with
 
@@ -40,7 +41,7 @@ The site goes live at `https://alaeddineath.github.io/portfolio/` a minute or tw
 
 ## Updating projects
 
-Project cards come from the list at the top of `js/projects.js`, so the site never hits GitHub's API limits. Edit that list and push.
+Project cards come from the list at the top of `js/projects.js`, and awards from `js/awards.js`, so the site never hits GitHub's API limits. Edit that list and push.
 
 ## License
 
