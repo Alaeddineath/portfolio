@@ -1,0 +1,53 @@
+/* Motion layer: intro, cursor, progress, marquee, reveals.
+   Everything here switches off under prefers-reduced-motion. */
+
+/* Intro curtain (only when JS runs) */
+.loader{display:none}
+.js .loader{display:grid;place-items:end start;position:fixed;inset:0;z-index:90;background:var(--accent);color:#fff;padding:clamp(20px,4vw,48px)}
+.loader-inner{display:flex;align-items:baseline;justify-content:space-between;width:100%;font-family:var(--head);font-weight:600;letter-spacing:-.04em}
+.loader-name{font-size:clamp(28px,4vw,44px)}
+.loader-count{font-size:clamp(64px,14vw,180px);line-height:.85;font-variant-numeric:tabular-nums}
+.loader.done{display:none}
+
+/* Scroll progress */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* Pointer follower, fine pointers only */
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  .cursor{display:block;position:fixed;top:0;left:0;z-index:80;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);pointer-events:none;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,opacity .3s;opacity:0}
+  .cursor.on{opacity:1}
+  .cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+}
+
+/* Marquee */
+.marquee-track{animation:marquee 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Split text: words and chars sit in masks so they can rise into view */
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.mask>span{display:inline-block;will-change:transform}
+
+/* Scrubbed paragraph: words brighten as you scroll */
+.scrub .w{transition:opacity .2s}
+
+/* Entity chips pop in */
+.ner-ents li.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}
+
+/* Nav hides on the way down, returns on the way up */
+.nav{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s}
+.nav.away{transform:translateY(calc(-100% - 24px))}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+@media (prefers-reduced-motion: reduce){
+  .js .loader,.cursor{display:none!important}
+  .marquee-track{animation:none}
+  .nav.away{transform:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  html{scroll-behavior:auto}
+}
